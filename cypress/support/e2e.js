@@ -21,3 +21,19 @@
 // Alternatively you can use CommonJS syntax:
 require('./commands')
 require('cypress-axe')
+
+// Ignorar errores no controlados de scripts externos
+Cypress.on('uncaught:exception', (err, runnable) => {
+  // Si el mensaje contiene "Script error" -> lo ignoramos
+  if (err.message.includes('Script error')) {
+    return false
+  }
+
+  // También puedes filtrar otros errores molestos:
+  if (err.message.includes('ResizeObserver loop limit exceeded')) {
+    return false
+  }
+
+  // Cualquier otro error sí debe fallar
+  return true
+})
